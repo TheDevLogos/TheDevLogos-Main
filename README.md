@@ -129,3 +129,22 @@ Paquetes combinados:
 - Solución integral personalizada — desde $2,500 MXN.
 
 Los precios se presentan como referencias sujetas a alcance, complejidad, integraciones y tiempo de entrega.
+
+
+## Redes sociales y WhatsApp
+
+La landing está conectada a:
+
+- Facebook: https://www.facebook.com/thedevlogos
+- WhatsApp empresarial: +52 639 177 3234
+
+Se agregaron:
+- Icono de Facebook en header.
+- Icono de WhatsApp en header.
+- Botón principal de cotización por WhatsApp.
+- Botón de WhatsApp en la sección de contacto.
+- Enlaces Facebook y WhatsApp en footer.
+- Botón flotante de WhatsApp durante toda la navegación.
+
+El mensaje inicial configurado es:
+`Hola The Dev Logos, quiero cotizar un proyecto digital. ¿Me pueden apoyar?`
