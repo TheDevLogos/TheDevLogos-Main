@@ -202,7 +202,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 22px;background:#060a12}
   .section{padding:44px 0}
   .hero{min-height:auto;padding-top:106px}
   .hero-grid{gap:28px}
-  h1{font-size:clamp(3rem,17vw,4.9rem)}
+  h1{font-size:clamp(2.4rem,11vw,3.4rem);line-height:1.02}
   .hero-lead{font-size:1rem}
   .trust-row{gap:18px}
   .hero-panel{min-height:270px}
@@ -680,3 +680,5 @@ input,select,textarea{min-width:0;max-width:100%}
 .pointer-ring.is-interactive{width:36px;height:36px;border-color:var(--blue)}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.pointer-halo.is-visible,.pointer-ring.is-visible{opacity:1}}
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.pointer-halo,.pointer-ring{display:none}}
+
+@media(max-width:980px){.floating-stat{display:none}.header-social{margin-left:0}.nav .brand{margin-right:auto}.menu-toggle{margin-left:0}.hero-panel{min-height:0;padding-block:12px}}
