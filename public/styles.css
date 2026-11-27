@@ -739,3 +739,84 @@ input,select,textarea{min-width:0;max-width:100%}
   .services-grid.mobile-rail .service-card{min-height:0}
   .pricing-layout>.rail-controls{margin-top:0}
 }
+
+/* Compact quote studio: filtered workspace, split tablet view and mobile review. */
+.quote-filter-bar{margin:18px 0 12px}
+.quote-panel .quote-search{margin:0 0 12px;font-size:.875rem}
+.quote-search input{padding:11px 14px;min-height:44px}
+.quote-chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:3px 2px 6px}
+.quote-chips button{flex:0 0 auto;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel-2);color:var(--muted);cursor:pointer;font-size:.875rem}
+.quote-chips button[aria-pressed=true]{background:rgba(90,242,214,.12);border-color:var(--cyan);color:var(--cyan)}
+.quote-result-count{font-size:.875rem;color:var(--muted);margin:8px 0;line-height:1.5}
+.quote-empty{padding:24px 16px;text-align:center;border:1px dashed var(--line);border-radius:16px}
+.quote-empty p{color:var(--muted)}
+.quote-mobile-dock{display:none}
+.quote-mobile-note{display:none}
+.quote-review{color:var(--text);background:linear-gradient(145deg,#132638,#090f1c);border:1px solid rgba(90,242,214,.3);border-radius:24px;width:min(560px,calc(100% - 24px));max-height:85dvh;overflow-y:auto;padding:24px;box-shadow:var(--shadow)}
+.quote-review::backdrop{background:rgba(2,6,13,.8);backdrop-filter:blur(8px)}
+.review-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.review-heading h3{font-size:1.45rem;margin:8px 0}
+.review-close{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.review-amount{display:grid;gap:8px;border-block:1px solid var(--line);padding:18px 0}
+.review-amount strong{font-size:2rem;color:var(--cyan);line-height:1.2}
+.review-amount span,.review-amount small{font-size:.875rem;color:var(--muted)}
+#reviewModules{list-style:none;padding:0;margin:12px 0}
+#reviewModules li{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:.95rem}
+#reviewModules button{min-height:44px;background:none;border:0;color:var(--cyan);cursor:pointer;padding:8px;font-size:.875rem}
+#reviewScope,#reviewApproval{font-size:.875rem;color:var(--muted);line-height:1.6}
+@media(min-width:700px) and (max-width:1100px){
+  #cotizador .quote-layout{grid-template-columns:minmax(0,1fr) minmax(240px,280px);gap:16px}
+  #cotizador .quote-workspace{padding:20px}
+  #cotizador .quote-board{position:sticky;top:92px;max-height:calc(100dvh - 108px);overflow-y:auto;padding:20px}
+  #cotizador .quote-options,#cotizador .module-catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:560px;overflow-y:auto;padding:4px}
+  #cotizador .quote-option,#cotizador .module-card{padding:14px;gap:8px}
+  #cotizador .quote-option>span{display:none}
+  #cotizador .module-card p{font-size:.875rem;line-height:1.5}
+  #cotizador .quote-panel h3{font-size:1.4rem}
+  #cotizador .quote-total strong{font-size:1.3rem}
+  #cotizador .quote-suggestion>strong{font-size:1.6rem}
+}
+@media(max-width:699px){
+  #cotizador{padding-block:40px}
+  #cotizador .section-heading{margin-bottom:20px}
+  #quoteTitle{font-size:2rem;line-height:1.08;margin:10px 0 14px}
+  #cotizador .section-heading p{font-size:1rem;margin:0}
+  #cotizador .quote-layout{grid-template-columns:minmax(0,1fr);gap:0}
+  #cotizador .quote-board{display:none}
+  #cotizador .quote-workspace{padding:16px;border-radius:20px}
+  #cotizador .quote-steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:12px}
+  #cotizador .quote-steps button{padding:8px 3px;min-height:52px;border-radius:10px;font-size:.875rem;line-height:1.3}
+  #cotizador .quote-panel h3{font-size:1.3rem;margin:0 0 10px;scroll-margin-top:96px}
+  #cotizador .quote-panel>p{font-size:.95rem;line-height:1.5;margin:8px 0 14px}
+  #cotizador .quote-options,#cotizador .module-catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;max-height:48dvh;overflow-y:auto;padding:3px;scrollbar-width:thin;scrollbar-color:rgba(90,242,214,.4) transparent}
+  #cotizador .quote-option{padding:13px 10px;gap:10px;border-radius:13px;min-height:112px}
+  #cotizador .quote-option strong{font-size:.95rem;line-height:1.3}
+  #cotizador .quote-option>span{display:none}
+  #cotizador .quote-option small{font-size:.875rem;line-height:1.4}
+  #cotizador .module-card{padding:12px 10px;border-radius:13px}
+  #cotizador .module-card h4{font-size:.95rem;line-height:1.3;margin:0 0 10px}
+  #cotizador .module-card p,#cotizador .module-grip{display:none}
+  #cotizador .module-card small{font-size:.875rem;line-height:1.4}
+  #cotizador .module-card .btn{min-height:44px;width:100%;padding:8px 4px;margin-top:12px;font-size:.875rem}
+  #cotizador .module-toolbar .btn{width:100%;font-size:.875rem;white-space:normal}
+  #moduleRecommendation{display:none}
+  #cotizador .quote-filter-bar{margin:14px 0 10px}
+  #cotizador .quote-chips button{min-height:40px;padding:8px 12px}
+  #cotizador .quote-controls{margin-top:16px;padding-top:14px;gap:6px}
+  #cotizador .quote-controls .btn{min-height:44px;padding-inline:14px;font-size:.875rem}
+  #cotizador .quote-panel label{margin-top:12px;font-size:.95rem}
+  #cotizador .quote-advice{margin:16px 0;padding:4px 12px;font-size:.875rem}
+  #quoteSummary{max-height:180px}
+  #quoteApp{padding-bottom:106px}
+  .quote-mobile-dock{display:flex;position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:12px;right:12px;z-index:185;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid rgba(90,242,214,.4);border-radius:20px;background:rgba(11,24,37,.97);backdrop-filter:blur(16px);box-shadow:0 12px 40px rgba(0,0,0,.5)}
+  .quote-mobile-dock>div{display:grid;gap:3px;min-width:0}
+  .quote-mobile-dock span{font-size:.875rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .quote-mobile-dock strong{font-size:1.2rem;line-height:1.25;color:var(--cyan)}
+  .quote-mobile-dock small{font-size:.875rem;color:var(--muted)}
+  .quote-mobile-dock .btn{min-height:44px;padding-inline:14px;flex-shrink:0}
+  .quote-dock-visible .whatsapp-float{display:none}
+  .quote-dock-visible .toast{bottom:124px}
+  .quote-mobile-note{display:block;padding:10px 12px;border-left:2px solid var(--cyan);background:rgba(90,242,214,.05);color:var(--muted);font-size:.875rem;line-height:1.5}
+  .quote-review{padding:20px;max-height:85dvh}
+}
+@media(max-width:359px){#cotizador .quote-options,#cotizador .module-catalog{grid-template-columns:minmax(0,1fr)}.quote-mobile-dock{padding:10px;gap:8px}.quote-mobile-dock strong{font-size:1.05rem}}
