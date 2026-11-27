@@ -1,7 +1,7 @@
 (() => {
   const M = window.QuoteModel;
   const $ = id => document.getElementById(id);
-  const state = {product:'', modules:[], scale:'small', deadline:'flexible'};
+  const state = {product:'', modules:[], scale:'small', deadline:'flexible', difficulty:'medium'};
   let step = 0;
   const details = () => ({name:$('quoteName').value.trim(), company:$('quoteCompany').value.trim(), email:$('quoteEmail').value.trim(), notes:$('quoteNotes').value.trim()});
   const announce = text => { $('quoteStatus').textContent = text; };
@@ -16,7 +16,7 @@
   M.products.forEach(p => {
     const card = document.createElement('article');
     card.className = 'catalog-card';
-    card.innerHTML = `<h4>${p.name}</h4><p>${p.description}</p><strong>${range(p)} <small>MXN</small></strong><span>Alcance base · antes de IVA</span><a class="service-link" href="#cotizador">Personalizar cotización</a>`;
+    card.innerHTML = `<h4>${p.name}</h4><p>${p.description}</p><strong>${range(p)} <small>MXN</small></strong><span>Alcance base · antes de IVA</span>${['android','ios'].includes(p.id) ? `<p class="catalog-note">${M.mobileApproval}</p>` : ''}<a class="service-link" href="#cotizador">Personalizar cotización</a>`;
     card.querySelector('a').addEventListener('click', () => {chooseProduct(p.id);go(1, false);});
     $('productCatalog').append(card);
     const button = document.createElement('button');
@@ -57,6 +57,9 @@
     $('boardTitle').textContent = e ? e.product.name : 'Selecciona una solución';
     $('quoteBase').textContent = e ? `Alcance base: ${range(e.product)} MXN` : 'Elige tu punto de partida y después añade funciones.';
     $('quoteTotal').textContent = e ? range(e) : 'Por definir';
+    $('quoteSuggested').textContent = e ? M.money(e.suggested) + ' MXN' : 'Por definir';
+    $('quoteApproval').hidden = !['android','ios'].includes(state.product);
+    $('quoteApproval').textContent = M.mobileApproval;
     $('dropHint').textContent = state.modules.length ? 'Tus módulos seleccionados' : 'Suelta aquí tus módulos o agrégalos con un clic';
     $('selectedModules').replaceChildren();
     (e?.selected || []).forEach(m => {
@@ -93,13 +96,13 @@
   document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>go(Number(b.dataset.step))));
   document.querySelectorAll('[data-quote-product]').forEach(a=>a.addEventListener('click',()=>{chooseProduct(a.dataset.quoteProduct);go(1,false);}));
   $('recommendModules').addEventListener('click',()=>{const p=M.products.find(p=>p.id===state.product);p?.recommended.forEach(add);announce(p?.recommended.length ? 'Módulos recomendados agregados. Puedes ajustar la selección.' : 'Esta solución puede iniciar con su alcance base.');});
-  ['quoteScale','quoteDeadline'].forEach((id,i)=>$(id).addEventListener('change',()=>{state[i ? 'deadline':'scale']=$(id).value;render();announce('Alcance actualizado.');}));
+  ['quoteScale','quoteDeadline','quoteDifficulty'].forEach((id,i)=>$(id).addEventListener('change',()=>{state[['scale','deadline','difficulty'][i]]=$(id).value;render();announce('Alcance actualizado.');}));
   ['quoteName','quoteCompany','quoteEmail','quoteNotes'].forEach(id=>$(id).addEventListener('input',render));
   $('quoteSend').addEventListener('click',e=>{if(!$('quoteEmail').reportValidity())e.preventDefault();});
   $('quoteReset').addEventListener('click',()=>{
-    Object.assign(state,{product:'',modules:[],scale:'small',deadline:'flexible'});
+    Object.assign(state,{product:'',modules:[],scale:'small',deadline:'flexible',difficulty:'medium'});
     ['quoteName','quoteCompany','quoteEmail','quoteNotes'].forEach(id=>$(id).value='');
-    $('quoteScale').value='small';$('quoteDeadline').value='flexible';go(0);announce('Cotización reiniciada.');
+    $('quoteDifficulty').value='medium';$('quoteScale').value='small';$('quoteDeadline').value='flexible';go(0);announce('Cotización reiniciada.');
   });
   $('quoteApp').hidden = false;
   go(0,false);

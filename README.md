@@ -65,7 +65,7 @@ El formulario de contacto prepara un mensaje de WhatsApp para +52 639 177 3234. 
 
 El simulador de cuatro pasos permite seleccionar una de nueve soluciones, añadir módulos mediante drag and drop o botones accesibles, definir escala/plazo y revisar el resumen para WhatsApp. La selección vive únicamente en memoria y se borra al recargar.
 
-`public/quote-model.js` centraliza soluciones, rangos, módulos, escalas y recomendaciones deterministas. No llama a un servicio de IA. Sus nuevas tarifas son referencias comerciales orientativas que pueden ajustarse en ese archivo; el precio final requiere diagnóstico y propuesta formal. El total es antes de IVA y excluye hardware, hosting, dominios, licencias, cuotas de tiendas y comisiones/servicios de terceros. La escala multiplica base y módulos; la urgencia no altera automáticamente el precio. El servicio de pasarela ya incluye su integración básica de cobros y no duplica ese módulo.
+`public/quote-model.js` centraliza soluciones, rangos, módulos, escalas y recomendaciones deterministas. No llama a un servicio de IA. Sus nuevas tarifas son referencias comerciales orientativas que pueden ajustarse en ese archivo; el precio final requiere diagnóstico y propuesta formal. El total es antes de IVA y excluye hardware, hosting, dominios, licencias, cuotas de tiendas y comisiones/servicios de terceros. La escala multiplica base y módulos. Todos los precios base, topes y módulos se redujeron 30%. El precio sugerido se interpola dentro del rango con la fórmula: mínimo + (máximo − mínimo) × (0.15 + 0.5 × dificultad + 0.3 × urgencia). Dificultad: sencilla=0, intermedia=0.5, alta=1; urgencia: flexible=0, tres meses=0.5, lo antes posible=1. Los importes finales se redondean a pesos. Android e iOS contemplan al menos 45 días naturales de gestión y aprobación en tiendas adicionales al desarrollo, sin reducir ese periodo por urgencia. El servicio de pasarela ya incluye su integración básica de cobros y no duplica ese módulo.
 
 Servicios añadidos: aplicaciones Android e iOS, SIG, CRM, ERP, sistemas comerciales, configuración TPV y pasarelas. Los precios de servicios digitales anteriores se conservan en un desplegable.
 
@@ -110,22 +110,22 @@ No se incluyen claves API, tokens ni contraseñas.
 ## Servicios y precios incluidos
 
 La landing incluye ahora una sección comercial de precios con:
-- Página web sencilla — desde $300 MXN.
-- Menú digital — $500 a $900 MXN.
-- Base de datos / registro digital — $600 a $1,000 MXN.
-- Dashboard interactivo — $900 a $1,500 MXN.
-- Aplicación web básica — $1,000 a $1,800 MXN.
-- Investigación de mercado / análisis — $1,200 a $2,000 MXN.
-- Diseño de logotipo — $800 a $1,500 MXN.
-- Manual de identidad — $1,200 a $2,000 MXN.
-- Manuales de organización y procesos — $1,500 a $2,500 MXN.
-- Informe estadístico / analítico — $1,200 a $2,500 MXN.
+- Página web sencilla — desde $210 MXN.
+- Menú digital — $350 a $630 MXN.
+- Base de datos / registro digital — $420 a $700 MXN.
+- Dashboard interactivo — $630 a $1,050 MXN.
+- Aplicación web básica — $700 a $1,260 MXN.
+- Investigación de mercado / análisis — $840 a $1,400 MXN.
+- Diseño de logotipo — $560 a $1,050 MXN.
+- Manual de identidad — $840 a $1,400 MXN.
+- Manuales de organización y procesos — $1,050 a $1,750 MXN.
+- Informe estadístico / analítico — $840 a $1,750 MXN.
 
 Paquetes combinados:
-- BD + Dashboard — desde $1,500 MXN.
-- Logo + Manual de identidad — desde $1,800 MXN.
-- Investigación + Dashboard + Reporte — desde $2,000 MXN.
-- Solución integral personalizada — desde $2,500 MXN.
+- BD + Dashboard — desde $1,050 MXN.
+- Logo + Manual de identidad — desde $1,260 MXN.
+- Investigación + Dashboard + Reporte — desde $1,400 MXN.
+- Solución integral personalizada — desde $1,750 MXN.
 
 Los precios se presentan como referencias sujetas a alcance, complejidad, integraciones y tiempo de entrega.
 
