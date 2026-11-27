@@ -154,3 +154,55 @@ document.addEventListener('keydown', e => {
   const hero = document.querySelector('.hero-panel');
   if(hero) new IntersectionObserver(entries=>entries.forEach(entry=>hero.classList.toggle('motion-ready',entry.isIntersecting)),{threshold:0.1}).observe(hero);
 })();
+
+// Mobile rails preserve the full desktop layout and support touch and keyboard.
+(() => {
+  const mobile = matchMedia('(max-width: 680px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const rails = [
+    ['.services-grid','Capacidades'],
+    ['.product-catalog','Servicios y costos'],
+    ['.price-list','Servicios digitales y creativos'],
+    ['.process','Método']
+  ];
+  rails.forEach(([selector,label]) => {
+    const rail = document.querySelector(selector);
+    if (!rail) return;
+    rail.classList.add('mobile-rail');
+    rail.setAttribute('role','region');rail.setAttribute('aria-label',`${label}: tarjetas deslizables`);
+    const controls = document.createElement('div');controls.className = 'rail-controls';
+    const hint = document.createElement('span');hint.className='rail-hint';hint.textContent='Desliza para explorar';
+    const previous = document.createElement('button');previous.type='button';previous.textContent='Anterior';previous.setAttribute('aria-label',`Tarjeta anterior de ${label}`);
+    const count = document.createElement('span');count.className='rail-count';count.setAttribute('aria-live','polite');count.setAttribute('aria-atomic','true');
+    const next = document.createElement('button');next.type='button';next.textContent='Siguiente';next.setAttribute('aria-label',`Tarjeta siguiente de ${label}`);
+    controls.append(hint,previous,count,next);rail.before(controls);
+    function current() {
+      const left = rail.getBoundingClientRect().left;
+      let closest=0, distance=Infinity;
+      [...rail.children].forEach((card,index)=>{const delta=Math.abs(card.getBoundingClientRect().left-left);if(delta<distance){closest=index;distance=delta;}});
+      return closest;
+    }
+    function update() {
+      if (mobile.matches) rail.tabIndex=0;else rail.removeAttribute('tabindex');
+      if (!rail.clientWidth) return;
+      const index=current();count.textContent=`${index+1} / ${rail.children.length}`;
+      previous.disabled=rail.scrollLeft<=2;
+      next.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2;
+    }
+    function move(direction) {
+      const first=rail.firstElementChild;
+      const gap=parseFloat(getComputedStyle(rail).gap)||14;
+      rail.scrollBy({left:direction*((first?.getBoundingClientRect().width||rail.clientWidth)+gap),behavior:reduced.matches?'instant':'smooth'});
+    }
+    previous.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+    rail.addEventListener('keydown',event=>{
+      if(event.target!==rail || !mobile.matches) return;
+      if(['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();move(event.key==='ArrowLeft'?-1:1);}
+    });
+    let frame=0;
+    rail.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;update();});},{passive:true});
+    new ResizeObserver(update).observe(rail);
+    mobile.addEventListener('change',()=>{rail.scrollLeft=0;update();});
+    update();
+  });
+})();
