@@ -64,3 +64,43 @@ document.addEventListener('keydown', e => {
     toggle.textContent = '☰'; toggle.focus();
   }
 });
+
+// Lightweight pointer accent; touch and reduced-motion users keep a static page.
+(() => {
+  const enabled = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let halo, ring, frame = 0, visible = false;
+  let x = 0, y = 0, targetX = 0, targetY = 0;
+  function hide() {
+    visible = false;
+    cancelAnimationFrame(frame); frame = 0;
+    halo?.classList.remove('is-visible');
+    ring?.classList.remove('is-visible', 'is-interactive');
+  }
+  function draw() {
+    if (!visible || !enabled.matches) {hide();return;}
+    x += (targetX - x) * .22;
+    y += (targetY - y) * .22;
+    halo.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
+    ring.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
+    frame = Math.abs(targetX-x) + Math.abs(targetY-y) > .3 ? requestAnimationFrame(draw) : 0;
+  }
+  document.addEventListener('pointermove', e => {
+    if (!enabled.matches || e.pointerType === 'touch') return;
+    if (!halo) {
+      halo = document.createElement('div');ring = document.createElement('div');
+      halo.className = 'pointer-halo';ring.className = 'pointer-ring';
+      halo.setAttribute('aria-hidden','true');ring.setAttribute('aria-hidden','true');
+      document.body.append(halo,ring);
+    }
+    targetX = e.clientX;targetY = e.clientY;
+    if (!visible) {x = targetX;y = targetY;visible = true;}
+    halo.classList.add('is-visible');ring.classList.add('is-visible');
+    ring.classList.toggle('is-interactive', Boolean(e.target.closest('a,button,input,select,textarea,summary')));
+    if (!frame) frame = requestAnimationFrame(draw);
+  }, {passive:true});
+  document.documentElement.addEventListener('pointerleave',hide);
+  document.addEventListener('pointerdown', e => {if(e.pointerType === 'touch')hide();}, {passive:true});
+  document.addEventListener('visibilitychange', () => {if(document.hidden)hide();});
+  window.addEventListener('blur',hide);
+  enabled.addEventListener('change',hide);
+})();
