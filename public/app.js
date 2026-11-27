@@ -68,13 +68,21 @@ document.addEventListener('keydown', e => {
 // Lightweight pointer accent; touch and reduced-motion users keep a static page.
 (() => {
   const enabled = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  let halo, ring, frame = 0, visible = false;
+  let halo, ring, frame = 0, visible = false, activeCard = null, cardRect = null;
   let x = 0, y = 0, targetX = 0, targetY = 0;
+  document.querySelectorAll('.service-card,.catalog-card,.project-card,.stage-card,.quote-option,.module-card').forEach(card => card.classList.add('motion-card'));
+  function resetCard() {
+    if (activeCard) {
+      ['--tilt-x','--tilt-y','--spot-x','--spot-y'].forEach(key => activeCard.style.removeProperty(key));
+    }
+    activeCard = null; cardRect = null;
+  }
   function hide() {
     visible = false;
     cancelAnimationFrame(frame); frame = 0;
     halo?.classList.remove('is-visible');
     ring?.classList.remove('is-visible', 'is-interactive');
+    resetCard();
   }
   function draw() {
     if (!visible || !enabled.matches) {hide();return;}
@@ -82,6 +90,14 @@ document.addEventListener('keydown', e => {
     y += (targetY - y) * .22;
     halo.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
     ring.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
+    if (activeCard && cardRect) {
+      const px = Math.max(0,Math.min(1,(targetX-cardRect.left)/cardRect.width));
+      const py = Math.max(0,Math.min(1,(targetY-cardRect.top)/cardRect.height));
+      activeCard.style.setProperty('--spot-x', `${px*100}%`);
+      activeCard.style.setProperty('--spot-y', `${py*100}%`);
+      activeCard.style.setProperty('--tilt-x', `${(0.5-py)*4}deg`);
+      activeCard.style.setProperty('--tilt-y', `${(px-0.5)*4}deg`);
+    }
     frame = Math.abs(targetX-x) + Math.abs(targetY-y) > .3 ? requestAnimationFrame(draw) : 0;
   }
   document.addEventListener('pointermove', e => {
@@ -93,6 +109,11 @@ document.addEventListener('keydown', e => {
       document.body.append(halo,ring);
     }
     targetX = e.clientX;targetY = e.clientY;
+    const card = e.target.closest('.motion-card');
+    if (card !== activeCard) {
+      resetCard(); activeCard = card;
+      if (card) cardRect = card.getBoundingClientRect();
+    }
     if (!visible) {x = targetX;y = targetY;visible = true;}
     halo.classList.add('is-visible');ring.classList.add('is-visible');
     ring.classList.toggle('is-interactive', Boolean(e.target.closest('a,button,input,select,textarea,summary')));
@@ -102,5 +123,34 @@ document.addEventListener('keydown', e => {
   document.addEventListener('pointerdown', e => {if(e.pointerType === 'touch')hide();}, {passive:true});
   document.addEventListener('visibilitychange', () => {if(document.hidden)hide();});
   window.addEventListener('blur',hide);
+  window.addEventListener('scroll',resetCard,{passive:true});
   enabled.addEventListener('change',hide);
+})();
+
+// Section navigation, reading progress, and animation only while the hero is visible.
+(() => {
+  const header = document.querySelector('.site-header');
+  let progressFrame = 0;
+  function updateProgress() {
+    const available = document.documentElement.scrollHeight - window.innerHeight;
+    header?.style.setProperty('--reading-progress', available > 0 ? String(Math.min(1,Math.max(0,window.scrollY/available))) : '0');
+    progressFrame = 0;
+  }
+  window.addEventListener('scroll', () => {
+    if (!progressFrame) progressFrame = requestAnimationFrame(updateProgress);
+  }, {passive:true});
+  window.addEventListener('resize',updateProgress);
+  updateProgress();
+  const sections = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        if(link.hash === `#${entry.target.id}`) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      });
+    });
+  }, {rootMargin:'-15% 0px -65% 0px',threshold:0});
+  document.querySelectorAll('main section[id]').forEach(section=>sections.observe(section));
+  const hero = document.querySelector('.hero-panel');
+  if(hero) new IntersectionObserver(entries=>entries.forEach(entry=>hero.classList.toggle('motion-ready',entry.isIntersecting)),{threshold:0.1}).observe(hero);
 })();

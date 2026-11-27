@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://the-dev-logos-main.vercel.app/sitemap.xml
+Sitemap: https://thedevlogos.vercel.app/sitemap.xml
+

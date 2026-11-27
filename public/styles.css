@@ -675,10 +675,39 @@ input,select,textarea{min-width:0;max-width:100%}
 }
 /* Decorative pointer accent: never intercepts input or replaces the cursor. */
 .pointer-halo,.pointer-ring{position:fixed;top:0;left:0;pointer-events:none;opacity:0;z-index:190;will-change:transform;transition:opacity .2s}
-.pointer-halo{width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(90,242,214,.09),rgba(102,168,255,.035) 40%,transparent 70%)}
-.pointer-ring{width:24px;height:24px;border:1px solid rgba(90,242,214,.65);border-radius:50%;box-shadow:0 0 14px rgba(90,242,214,.12);transition:opacity .2s,border-color .2s,width .2s,height .2s}
-.pointer-ring.is-interactive{width:36px;height:36px;border-color:var(--blue)}
+.pointer-halo{width:560px;height:560px;border-radius:50%;mix-blend-mode:screen;background:radial-gradient(ellipse at 46% 46%,rgba(163,255,233,.24) 0%,rgba(90,242,214,.14) 22%,rgba(102,168,255,.08) 42%,rgba(164,119,255,.035) 58%,transparent 73%)}
+.pointer-ring{width:38px;height:38px;border:1px solid rgba(158,255,234,.8);border-radius:50%;box-shadow:0 0 24px rgba(90,242,214,.2),inset 0 0 14px rgba(90,242,214,.08);transition:opacity .2s,border-color .2s,width .2s,height .2s}
+.pointer-ring.is-interactive{width:54px;height:54px;border-color:#9fcaff}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.pointer-halo.is-visible,.pointer-ring.is-visible{opacity:1}}
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.pointer-halo,.pointer-ring{display:none}}
 
 @media(max-width:980px){.floating-stat{display:none}.header-social{margin-left:0}.nav .brand{margin-right:auto}.menu-toggle{margin-left:0}.hero-panel{min-height:0;padding-block:12px}}
+
+/* Soft surface illumination and responsive depth on interactive content. */
+.pointer-ring::before{content:"";position:absolute;inset:6px;border:1px solid rgba(158,255,234,.25);border-radius:50%}
+.pointer-ring::after{content:"";position:absolute;top:-2px;left:50%;width:4px;height:4px;border-radius:50%;background:#c8fff1;box-shadow:0 0 8px var(--cyan)}
+.motion-card{position:relative;isolation:isolate;overflow:hidden}
+.motion-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(360px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(143,255,232,.15),rgba(102,168,255,.055) 42%,transparent 72%);transition:opacity .35s;z-index:0}
+.motion-card>*{position:relative;z-index:1}
+.motion-card{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.nav-links a{position:relative;padding-block:8px}
+.nav-links a::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;border-radius:4px;background:linear-gradient(90deg,var(--cyan),var(--blue));transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav-links a:hover::after,.nav-links a[aria-current=location]::after{transform:scaleX(1)}
+.nav-links a[aria-current=location]{color:var(--cyan)}
+.site-header::after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:2px;transform:scaleX(var(--reading-progress,0));transform-origin:left;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--purple));pointer-events:none}
+.btn:active,.quote-option:active{transform:scale(.98)}
+.tech-strip span{transition:color .25s,transform .25s}
+.service-link{transition:color .25s,border-color .25s}
+.service-link:hover{color:#c2fff0;border-color:var(--cyan)}
+.quote-steps button{transition:background .25s,border-color .25s,transform .25s}
+.quote-steps button:hover{border-color:rgba(90,242,214,.5);background:rgba(90,242,214,.06)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .motion-card:hover{transform:perspective(1000px) translateY(-4px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));border-color:rgba(124,246,223,.42);box-shadow:0 14px 32px rgba(0,0,0,.2)}
+  .motion-card:hover::after{opacity:1}
+  .tech-strip span:hover{transform:translateY(-3px);color:var(--cyan)}
+  .hero-panel.motion-ready .terminal-card{animation:terminal-drift 7s ease-in-out infinite}
+  .ticker-wrap:hover .ticker{animation-play-state:paused}
+}
+@keyframes terminal-drift{0%,100%{transform:perspective(1000px) rotateY(-4deg) rotateX(2deg) translateY(0)}50%{transform:perspective(1000px) rotateY(-2deg) rotateX(1deg) translateY(-9px)}}
+@media(max-width:980px){.hero-panel.motion-ready .terminal-card{animation:none}}
+@media(prefers-reduced-motion:reduce){.motion-card:hover,.btn:active,.quote-option:active{transform:none}.motion-card::after{display:none}}
