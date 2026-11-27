@@ -50,9 +50,17 @@ document.getElementById("termsLink")?.addEventListener("click", (e) => {
 const form = document.getElementById("leadForm");
 if (form) {
   form.addEventListener("submit", (e) => {
-    if (form.action.includes("TU_FORM_ID")) {
-      e.preventDefault();
-      showToast("Configura el ID de Formspree en index.html para activar el formulario.");
-    }
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const message = ['Hola The Dev Logos, quiero conversar sobre mi proyecto.', `Nombre: ${data.get('name')}`, `Empresa: ${data.get('company') || 'Por definir'}`, `Correo: ${data.get('email')}`, `Servicio: ${data.get('service')}`, `Necesidades: ${data.get('message')}`].join('\n');
+    window.open('https://wa.me/526391773234?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
   });
 }
+// Keyboard navigation and clear menu state on mobile.
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && nav?.classList.contains('open')) {
+    nav.classList.remove('open'); toggle.setAttribute('aria-expanded','false');
+    toggle.textContent = '☰'; toggle.focus();
+  }
+});

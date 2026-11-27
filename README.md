@@ -32,7 +32,6 @@ the-dev-logos-cloudflare-pages/
 Busca y reemplaza en `public/index.html`, `public/robots.txt` y `public/sitemap.xml`:
 
 - `TU-DOMINIO.com`
-- `TU_FORM_ID`
 
 También sustituye los enlaces `#` del portafolio por URLs reales y agrega tus páginas definitivas de Aviso de Privacidad y Términos.
 
@@ -60,23 +59,23 @@ Cada nuevo push a `main` volverá a desplegar el sitio.
 
 Cuando el dominio esté correctamente conectado a Cloudflare, Pages servirá el sitio mediante HTTPS. El archivo `_headers` incluido añade políticas básicas de seguridad a los recursos estáticos.
 
-## Formulario
+## Formulario y cotizador
 
-Actualmente `public/index.html` contiene:
+El formulario de contacto prepara un mensaje de WhatsApp para +52 639 177 3234. El visitante revisa y envía el mensaje. No se usa Formspree ni se almacenan los datos de contacto.
 
-```text
-https://formspree.io/f/TU_FORM_ID
+El simulador de cuatro pasos permite seleccionar una de nueve soluciones, añadir módulos mediante drag and drop o botones accesibles, definir escala/plazo y revisar el resumen para WhatsApp. La selección vive únicamente en memoria y se borra al recargar.
+
+`public/quote-model.js` centraliza soluciones, rangos, módulos, escalas y recomendaciones deterministas. No llama a un servicio de IA. Sus nuevas tarifas son referencias comerciales orientativas que pueden ajustarse en ese archivo; el precio final requiere diagnóstico y propuesta formal. El total es antes de IVA y excluye hardware, hosting, dominios, licencias, cuotas de tiendas y comisiones/servicios de terceros. La escala multiplica base y módulos; la urgencia no altera automáticamente el precio. El servicio de pasarela ya incluye su integración básica de cobros y no duplica ese módulo.
+
+Servicios añadidos: aplicaciones Android e iOS, SIG, CRM, ERP, sistemas comerciales, configuración TPV y pasarelas. Los precios de servicios digitales anteriores se conservan en un desplegable.
+
+Validación sin dependencias:
+
+```sh
+node --test tests/quote-model.test.cjs
+node --check public/quote.js
+node --check public/app.js
 ```
-
-Reemplaza `TU_FORM_ID` por el ID real del formulario.
-
-Más adelante puede migrarse a:
-
-- Cloudflare Pages Functions / Workers.
-- Supabase Edge Functions.
-- Resend para correo transaccional.
-
-Nunca coloques claves privadas dentro de `app.js` o `index.html`.
 
 ## Correo profesional sugerido
 
@@ -148,3 +147,4 @@ Se agregaron:
 
 El mensaje inicial configurado es:
 `Hola The Dev Logos, quiero cotizar un proyecto digital. ¿Me pueden apoyar?`
+
