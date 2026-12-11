@@ -37,11 +37,6 @@ function showToast(message) {
   setTimeout(() => toast.classList.remove("show"), 3600);
 }
 
-document.getElementById("privacyLink")?.addEventListener("click", (e) => {
-  e.preventDefault();
-  showToast("Añade aquí tu Aviso de Privacidad definitivo antes del lanzamiento.");
-});
-
 document.getElementById("termsLink")?.addEventListener("click", (e) => {
   e.preventDefault();
   showToast("Añade aquí tus Términos de Servicio definitivos antes del lanzamiento.");
