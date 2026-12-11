@@ -37,11 +37,6 @@ function showToast(message) {
   setTimeout(() => toast.classList.remove("show"), 3600);
 }
 
-document.getElementById("termsLink")?.addEventListener("click", (e) => {
-  e.preventDefault();
-  showToast("Añade aquí tus Términos de Servicio definitivos antes del lanzamiento.");
-});
-
 const form = document.getElementById("leadForm");
 if (form) {
   form.addEventListener("submit", (e) => {
